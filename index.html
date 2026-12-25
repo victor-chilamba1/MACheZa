@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaCheZa</title><link rel="stylesheet" href="style.css"></head><body>
+
+<main>
+<section id="signup" class="screen active signup">
+  <div class="hero">
+    <div class="sunBig"></div>
+    <div class="waves"><i class="wBlack"></i><i class="wRed"></i><i class="wGreen"></i></div>
+    <h1>MaChe<span>Za</span></h1>
+    <p class="tag">MALAWI-ONLY CHAT</p><p>Tikumane. Ticheze.</p>
+  </div>
+  <div class="sheet">
+    <h2>Create your account</h2>
+    <p class="sub">Enter your Malawi mobile number to get started. Only +265 numbers are supported.</p>
+    <label>Your name</label><input id="name" placeholder="Chisomo Banda">
+    <label>Malawi phone number</label>
+    <div class="phoneBox"><span>🇲🇼 +265</span><input id="phone" value="+265 " placeholder="999 123 456"><b class="greenText">✓</b></div>
+    <p class="valid">✓ Valid Malawi number</p>
+    <label>Your district</label><select id="district"></select>
+    <button class="btn" onclick="signup()">Continue <span>→</span></button>
+    <p class="terms">Malawi numbers only • +265</p>
+  </div>
+</section>
+
+<section id="chats" class="screen">
+  <div class="topBar"><div><div class="sunSmall"></div><h1 class="logo">MaChe<span>Za</span></h1></div>
+  <div class="topIcons">⌕ &nbsp; ⋮</div></div>
+  <div class="search">⌕ Search chats, people, districts</div>
+  <div class="stories">
+    <div><img src="https://i.pravatar.cc/150?img=12"><small>Your Dzuka</small></div>
+    <div><img class="ring" src="https://i.pravatar.cc/150?img=32"><small>Thandiwe</small></div>
+    <div><img class="ring" src="https://i.pravatar.cc/150?img=45"><small>Mphatso</small></div>
+    <div><img class="ring" src="https://i.pravatar.cc/150?img=22"><small>Chikondi</small></div>
+    <div><img class="ring" src="https://i.pravatar.cc/150?img=56"><small>Peter</small></div>
+  </div>
+  <div class="chat" onclick="openChat('Chisomo','Lilongwe',true)"><img src="https://i.pravatar.cc/150?img=12"><div class="grow"><b>Chisomo 🇲🇼</b><br><small>Lilongwe • Muli bwanji?</small></div><div class="right"><small class="greenText">09:41</small><span class="badge">2</span></div></div>
+  <div class="chat" onclick="openChat('Thandiwe','Blantyre',true)"><img src="https://i.pravatar.cc/150?img=32"><div class="grow"><b>Thandiwe 🇲🇼</b><br><small>Blantyre • Voice note 0:24</small></div><div class="right"><small>09:20</small></div></div>
+  <div class="chat" onclick="openChat('Mphatso','Mzuzu',false)"><img src="https://i.pravatar.cc/150?img=45"><div class="grow"><b>Mphatso</b><br><small>Mzuzu • Zikomo kwambiri</small></div><div class="right"><small>Yesterday</small></div></div>
+  <div class="chat" onclick="openChat('Chikondi','Zomba',true)"><img src="https://i.pravatar.cc/150?img=22"><div class="grow"><b>Chikondi 🇲🇼</b><br><small>Zomba • Tikumane lero?</small></div><div class="right"><small class="greenText">08:15</small><span class="badge">1</span></div></div>
+</section>
+
+<section id="room" class="screen room">
+  <div class="roomHead"><button onclick="show('chats')">‹</button><img src="https://i.pravatar.cc/150?img=12">
+  <div class="grow"><b id="roomName">Chisomo 🇲🇼</b><br><small id="roomStatus" class="greenText">Lilongwe • typing...</small></div><span>▣ &nbsp; ⋮</span></div>
+  <div class="datePill">Lero • Today</div>
+  <div id="messages">
+    <div class="bubble them">Monile, Chisomo! Kodi uli ulite?<span>09:12 <i class="tick black">✓✓</i></span></div>
+    <div class="bubble them">Ndimakukumbira kuti tikhale pansi pa baobab pafupi pa Area 25 lero madzulo?<span>09:13 <i class="tick black">✓✓</i></span></div>
+    <div class="bubble me">Monile! Ndimakhala bwino, zikomo. Inde, ndingathe kubwera.<span>09:15 <i class="tick red">✓✓</i></span></div>
+    <div class="bubble them vn"><button class="play">▶</button><div class="waveform">||||||||||||||||||||</div><span>0:47<br>09:17</span></div>
+    <div class="bubble me">Zikomo! Tamvereni. 👍<span>09:18 <i class="tick black">✓</i></span></div>
+  </div><div class="clear"></div>
+  <div class="composer"><div class="inputPill">☺ <input id="msg" placeholder="Lembani uthenga"> 📎</div>
+  <button class="iconBtn redBg" onclick="sendMsg()"><svg viewBox="0 0 24 24"><path d="M3 20v-6l8-2-8-2V4l19 8z"/></svg></button>
+  <button class="iconBtn greenBg" onclick="recordVN()"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-3.1A7 7 0 0019 11h-2z"/></svg></button></div>
+</section>
+
+<section id="people" class="screen pad"><h2>People</h2><div class="search">⌕ Search by district</div>
+<div class="chat"><img src="https://i.pravatar.cc/150?img=12"><div class="grow"><b>Chisomo 🇲🇼</b><br><small>Lilongwe</small></div><button class="btn smallBtn">CheZa Request</button></div>
+<div class="chat"><img src="https://i.pravatar.cc/150?img=32"><div class="grow"><b>Thandiwe 🇲🇼</b><br><small>Blantyre</small></div><button class="btn smallBtn">CheZa Request</button></div></section>
+
+<section id="dzuka" class="screen pad"><h2>Dzuka</h2><p class="sub">24 hour text and VN status</p>
+<div class="chat"><img class="ring" src="https://i.pravatar.cc/150?img=12"><div><b>My Dzuka</b><br><small>Add text or voice note</small></div></div></section>
+
+<section id="profile" class="screen">
+  <div class="coverWrap"><img id="coverImg" class="cover" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000">
+  <button class="circleBtn left">‹</button><button class="circleBtn right1">↗</button><button class="circleBtn right2">🔔</button></div>
+  <img id="profileImg" class="profilePic" src="https://i.pravatar.cc/300?img=12">
+  <div class="pad">
+    <h2 id="profileName">Chisomo Banda <span class="verified">✓</span></h2>
+    <span class="member">MaCheZa Member ✦</span> 🇲🇼
+    <p>📞 <span id="profileInfo">+265 999 123 456 • Lilongwe, Malawi</span></p>
+    <p id="bioText">Blessed beyond measure 🙏 | Building tech for Malawi 🇲🇼 | Lake vibes, music & football.</p>
+    <div class="stats"><div><b>128</b><small>Friends</small></div><div><b>342</b><small>Posts</small></div><div><b>1.2K</b><small>Likes</small></div></div>
+    <button class="btn">✎ Edit Profile</button>
+    <div class="tabs"><b>About</b><span>Posts</span><span>Media</span></div>
+    <div class="about"><p>📍 From <b>Lilongwe, Malawi</b></p><p>💼 Works at <b>TNM Malawi</b></p><p>🎓 Studied at <b>UNIMA</b></p><p>📅 Joined <b>March 2024</b></p></div>
+    <label>Change cover <input type="file" accept="image/*" onchange="loadImg(event,'coverImg')"></label>
+    <label>Change profile <input type="file" accept="image/*" onchange="loadImg(event,'profileImg')"></label>
+    <textarea id="bio" placeholder="Bio"></textarea><button class="btn" onclick="saveBio()">Save</button>
+  </div>
+</section>
+
+<section id="settings" class="screen pad"><h2>Settings</h2><br>
+<div class="setting"><div class="grow"><b>Dark Mode</b><br><small>Black theme like photo 5</small></div><input id="darkToggle" type="checkbox" onchange="toggleDark(this.checked)"></div>
+<div class="setting"><div class="grow"><b>Navigation Position</b></div><select id="navSelect" onchange="setNav(this.value)"><option value="bottom">Bottom</option><option value="top">Top</option></select></div>
+<div class="setting"><div class="grow"><b>Language</b></div><select><option>English</option><option>Chichewa</option></select></div></section>
+</main>
+
+<nav id="navBar">
+<button onclick="show('chats',this)" class="active"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v9a2 2 0 01-2 2H8l-5 4V6a2 2 0 012-2z"/></svg>Chats</button>
+<button onclick="show('people',this)"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 10-4-4 4 4 0 004 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>People</button>
+<button class="plus" onclick="show('dzuka',this)">+</button>
+<button onclick="show('profile',this)"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 105-5 5 5 0 00-5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>Profile</button>
+<button onclick="show('settings',this)"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 104 4 4 4 0 00-4-4zm9 4l-2 1.6 1 2.4-3.4 2-2.4-1a8 8 0 01-2 .6L11.6 20h-?"/></svg>Settings</button>
+</nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+<script src="script.js"></script></body></html>
