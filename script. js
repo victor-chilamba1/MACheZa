@@ -1,0 +1,91 @@
+const districts = ["Chitipa","Karonga","Nkhata Bay","Rumphi","Mzimba","Likoma","Kasungu","Nkhotakota","Ntchisi","Dowa","Salima","Lilongwe","Mchinji","Dedza","Ntcheu","Mangochi","Machinga","Zomba","Chiradzulu","Blantyre","Mwanza","Thyolo","Mulanje","Phalombe","Chikwawa","Nsanje","Balaka","Neno"];
+
+const districtEl = document.getElementById('district');
+districtEl.innerHTML = '<option value="">Select District (28)</option>' +
+  districts.map(d => `<option>${d}</option>`).join('');
+
+function show(id, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+function signup() {
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const district = districtEl.value;
+  if (!phone.startsWith('+265')) return alert('Malawi only: number must start +265');
+  if (!name || !district) return alert('Enter name and district');
+  document.getElementById('profileName').innerText = name + ' 🇲🇼';
+  document.getElementById('profileInfo').innerText = phone + ' • ' + district;
+  show('chats');
+}
+
+function openChat(name, district, online) {
+  show('room');
+  document.getElementById('roomName').innerHTML = name + (online ? ' 🇲🇼' : '');
+  document.getElementById('roomStatus').innerHTML = district +
+    (online ? ' • <span class="flagWave">🇲🇼</span> typing...' : ' • offline');
+}
+
+function sendMsg() {
+  const input = document.getElementById('msg');
+  if (!input.value) return;
+  document.getElementById('messages').innerHTML +=
+    `<div class="bubble me">${input.value}<br><small>Now <span class="tick red">✓✓</span> sent</small></div>`;
+  input.value = '';
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+let recorder, chunks = [];
+async function recordVN() {
+  if (recorder && recorder.state === 'recording') {
+    recorder.stop();
+    return alert('VN stopped, sending...');
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorder = new MediaRecorder(stream);
+    chunks = [];
+    recorder.ondataavailable = e => chunks.push(e.data);
+    recorder.onstop = () => {
+      const url = URL.createObjectURL(new Blob(chunks));
+      document.getElementById('messages').innerHTML +=
+        `<div class="bubble me"><audio controls src="${url}"></audio><br><small>Now <span class="tick red">✓✓</span> sent</small></div>`;
+    };
+    recorder.start();
+    alert('Recording VN... tap mic again to stop');
+  } catch (e) {
+    alert('Allow microphone to record VN');
+  }
+}
+
+function loadImg(event, id) {
+  document.getElementById(id).src = URL.createObjectURL(event.target.files[0]);
+}
+
+function saveBio() {
+  document.getElementById('bioText').innerText = document.getElementById('bio').value;
+}
+
+function toggleDark(on) {
+  document.body.classList.toggle('dark', on);
+  localStorage.macheza_dark = on;
+}
+
+function setNav(pos) {
+  document.body.classList.toggle('navTop', pos === 'top');
+  localStorage.macheza_nav = pos;
+}
+
+if (localStorage.macheza_dark === 'true') {
+  document.body.classList.add('dark');
+  document.getElementById('darkToggle').checked = true;
+}
+if (localStorage.macheza_nav === 'top') {
+  document.body.classList.add('navTop');
+  document.getElementById('navSelect').value = 'top';
+}
