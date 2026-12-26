@@ -140,3 +140,35 @@ function toggleDark(on){ document.body.classList.toggle('dark',on); localStorage
 function setNav(pos){ document.body.classList.toggle('navTop',pos==='top'); localStorage.macheza_nav=pos; }
 if(localStorage.macheza_dark==='true') document.body.classList.add('dark');
 if(localStorage.macheza_nav==='top') document.body.classList.add('navTop');
+function showToast(message, type = "success") {
+  const container = document.getElementById("toastContainer");
+
+  const toast = document.createElement("div");
+  toast.className = "toast " + type;
+  toast.textContent = message;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.remove();
+  }, 3500);
+}
+
+function showPopup(title, message) {
+  document.getElementById("popupTitle").textContent = title;
+  document.getElementById("popupMessage").textContent = message;
+
+  const popup = document.getElementById("notificationPopup");
+  popup.classList.add("show");
+
+  clearTimeout(window.popupTimer);
+
+  window.popupTimer = setTimeout(() => {
+    closePopup();
+  }, 5000);
+}
+
+function closePopup() {
+  document.getElementById("notificationPopup")
+    .classList.remove("show");
+}
