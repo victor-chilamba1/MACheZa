@@ -1,103 +1,339 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MaCheZa</title><link rel="stylesheet" href="style.css"></head><body>
 
-<main>
-<section id="signup" class="screen active signup">
-  <div class="hero">
-    <div class="sunBig"></div>
-    <div class="waves"><i class="wBlack"></i><i class="wRed"></i><i class="wGreen"></i></div>
-    <h1>MaChe<span>Za</span></h1>
-    <p class="tag">MALAWI-ONLY CHAT</p><p>Tikumane. Ticheze.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c90024">
+  <title>MaCheZa</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <span>MaCheZa</span>
+    </div>
+    <span class="country-label">MALAWI</span>
+  </header>
+
+  <main>
+
+    <!-- SIGN UP -->
+    <section id="signup" class="screen active">
+      <div class="signup-container">
+        <div class="welcome">
+          <span class="eyebrow">WELCOME TO MACHEZA</span>
+          <h1>Connect with<br>your people.</h1>
+          <p>Create your account and start chatting with people across Malawi.</p>
+        </div>
+
+        <div class="signup-card">
+          <h2>Create account</h2>
+          <p class="sub">Your profile photo is required.</p>
+
+          <div class="photo-upload">
+            <label for="signupPhotoInput" class="photo-picker">
+              <div id="signupAvatar" class="avatar avatar-large initials">+</div>
+              <span class="photo-edit material-symbols-rounded">photo_camera</span>
+            </label>
+            <input
+              type="file"
+              id="signupPhotoInput"
+              accept="image/*"
+              hidden
+              required
+              onchange="previewPhoto(event,'signupAvatar')"
+            >
+            <span class="photo-help">Upload your profile photo</span>
+          </div>
+
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="Enter your full name" autocomplete="name">
+
+          <label for="phone">Malawi phone number</label>
+          <input id="phone" type="tel" placeholder="+265..." autocomplete="tel">
+
+          <label for="district">District</label>
+          <select id="district">
+            <option value="">Select District (28)</option>
+<option value="Balaka">Balaka</option>
+<option value="Blantyre">Blantyre</option>
+<option value="Chikwawa">Chikwawa</option>
+<option value="Chiradzulu">Chiradzulu</option>
+<option value="Chitipa">Chitipa</option>
+<option value="Dedza">Dedza</option>
+<option value="Dowa">Dowa</option>
+<option value="Karonga">Karonga</option>
+<option value="Kasungu">Kasungu</option>
+<option value="Likoma">Likoma</option>
+<option value="Lilongwe">Lilongwe</option>
+<option value="Machinga">Machinga</option>
+<option value="Mangochi">Mangochi</option>
+<option value="Mchinji">Mchinji</option>
+<option value="Mulanje">Mulanje</option>
+<option value="Mwanza">Mwanza</option>
+<option value="Mzimba">Mzimba</option>
+<option value="Neno">Neno</option>
+<option value="Nkhata Bay">Nkhata Bay</option>
+<option value="Nkhotakota">Nkhotakota</option>
+<option value="Nsanje">Nsanje</option>
+<option value="Ntcheu">Ntcheu</option>
+<option value="Ntchisi">Ntchisi</option>
+<option value="Phalombe">Phalombe</option>
+<option value="Rumphi">Rumphi</option>
+<option value="Salima">Salima</option>
+<option value="Thyolo">Thyolo</option>
+<option value="Zomba">Zomba</option>
+          </select>
+
+          <button class="primary-btn full-btn" onclick="signup()" id="signupButton">
+            Create account
+            <span class="material-symbols-rounded">arrow_forward</span>
+          </button>
+
+          <p class="legal-note">By creating an account, you agree to use MaCheZa responsibly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATS -->
+    <section id="chats" class="screen">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">YOUR CONVERSATIONS</span>
+          <h1>Chats</h1>
+        </div>
+        <button class="icon-btn" onclick="show('people')" aria-label="Find people">
+          <span class="material-symbols-rounded">edit_square</span>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <span class="material-symbols-rounded">search</span>
+        <input id="chatSearch" type="search" placeholder="Search conversations" oninput="filterChats()">
+      </div>
+
+      <div id="chatList" class="list-container">
+        <div class="empty-state">
+          <span class="material-symbols-rounded">forum</span>
+          <h3>No conversations yet</h3>
+          <p>Find someone in People and start chatting.</p>
+          <button class="text-btn" onclick="show('people')">Find people</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEOPLE -->
+    <section id="people" class="screen">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">MEET YOUR COMMUNITY</span>
+          <h1>People</h1>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="material-symbols-rounded">search</span>
+        <input id="peopleSearch" type="search" placeholder="Search by name or district" oninput="filterPeople()">
+      </div>
+
+      <div class="filter-row">
+        <select id="districtFilter" onchange="filterPeople()">
+          <option value="">All districts</option>
+        </select>
+        <span class="result-count" id="peopleCount">People</span>
+      </div>
+
+      <div id="peopleList" class="list-container">
+        <div class="empty-state">
+          <span class="material-symbols-rounded">groups</span>
+          <p>Loading people...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT ROOM -->
+    <section id="room" class="screen room-screen">
+      <div class="room-header">
+        <button class="icon-btn" onclick="show('chats')" aria-label="Back">
+          <span class="material-symbols-rounded">arrow_back</span>
+        </button>
+        <img id="roomAvatar" class="avatar" alt="Profile photo">
+        <div class="room-person">
+          <strong id="roomName">Person</strong>
+          <small id="roomStatus">Malawi</small>
+        </div>
+        <button class="icon-btn" onclick="show('profile')" aria-label="Profile">
+          <span class="material-symbols-rounded">more_vert</span>
+        </button>
+      </div>
+
+      <div id="messages" class="messages">
+        <div class="empty-state">
+          <p>Start your conversation.</p>
+        </div>
+      </div>
+
+      <div class="message-composer">
+        <input id="msg" type="text" placeholder="Write a message..." autocomplete="off"
+          onkeydown="if(event.key==='Enter') sendMsg()">
+        <button class="send-btn" onclick="sendMsg()" aria-label="Send message">
+          <span class="material-symbols-rounded">send</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- DZUKA -->
+    <section id="dzuka" class="screen">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">YOUR COMMUNITY</span>
+          <h1>Dzuka</h1>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <span class="material-symbols-rounded feature-icon">auto_awesome</span>
+        <h2>Something new is coming.</h2>
+        <p>Dzuka will be a place to share updates and discover what's happening in your community.</p>
+        <span class="coming-soon">COMING SOON</span>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="screen">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">YOUR ACCOUNT</span>
+          <h1>Profile</h1>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-cover">
+          <div id="coverImg" class="cover-placeholder"></div>
+        </div>
+
+        <div class="profile-main">
+          <div class="profile-photo-wrap">
+            <img id="profileImg" class="profile-avatar" alt="Your profile photo">
+            <label for="profilePhotoInput" class="profile-photo-edit">
+              <span class="material-symbols-rounded">photo_camera</span>
+            </label>
+            <input type="file" id="profilePhotoInput" accept="image/*" hidden onchange="changeProfilePhoto(event)">
+          </div>
+
+          <h2 id="profileName">Your name</h2>
+          <p id="profileInfo" class="sub">Your phone and district</p>
+
+          <div class="bio-section">
+            <label for="bio">About me</label>
+            <textarea id="bio" rows="3" maxlength="160" placeholder="Tell people something about yourself..."></textarea>
+            <button class="primary-btn full-btn" onclick="saveBio()">Save bio</button>
+            <p id="bioText" class="bio-display"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="screen">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">PERSONALISE YOUR APP</span>
+          <h1>Settings</h1>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="setting-item">
+          <div class="setting-icon">
+            <span class="material-symbols-rounded">dark_mode</span>
+          </div>
+          <div class="setting-copy">
+            <strong>Dark mode</strong>
+            <small>Use a darker appearance</small>
+          </div>
+          <label class="switch">
+            <input id="darkToggle" type="checkbox" onchange="toggleDark(this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-icon">
+            <span class="material-symbols-rounded">vertical_align_top</span>
+          </div>
+          <div class="setting-copy">
+            <strong>Navigation position</strong>
+            <small>Choose where navigation appears</small>
+          </div>
+          <select id="navPosition" onchange="setNav(this.value)">
+            <option value="bottom">Bottom</option>
+            <option value="top">Top</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-icon">
+            <span class="material-symbols-rounded">info</span>
+          </div>
+          <div class="setting-copy">
+            <strong>About MaCheZa</strong>
+            <small>Made for connecting people in Malawi</small>
+          </div>
+        </div>
+
+        <button class="danger-btn full-btn" onclick="logout()">
+          <span class="material-symbols-rounded">logout</span>
+          Log out
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVIGATION -->
+  <nav id="mainNav">
+    <button class="active" onclick="show('chats',this)">
+      <span class="material-symbols-rounded">chat</span>
+      <small>Chats</small>
+    </button>
+    <button onclick="show('people',this)">
+      <span class="material-symbols-rounded">groups</span>
+      <small>People</small>
+    </button>
+    <button class="nav-dzuka" onclick="show('dzuka',this)">
+      <span class="material-symbols-rounded">add</span>
+      <small>Dzuka</small>
+    </button>
+    <button onclick="show('profile',this)">
+      <span class="material-symbols-rounded">person</span>
+      <small>Profile</small>
+    </button>
+    <button onclick="show('settings',this)">
+      <span class="material-symbols-rounded">settings</span>
+      <small>Settings</small>
+    </button>
+  </nav>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="notificationPopup" class="popup">
+    <div class="popup-content">
+      <button class="popup-close" onclick="closePopup()">×</button>
+      <h3 id="popupTitle">Notification</h3>
+      <p id="popupMessage"></p>
+    </div>
   </div>
-  <div class="sheet">
-    <h2>Create your account</h2>
-    <p class="sub">Enter your Malawi mobile number to get started. Only +265 numbers are supported.</p>
-    <label>Your name</label><input id="name" placeholder="Chisomo Banda">
-    <label>Malawi phone number</label>
-    <div class="phoneBox"><span>🇲🇼 +265</span><input id="phone" value="+265 " placeholder="999 123 456"><b class="greenText">✓</b></div>
-    <p class="valid">✓ Valid Malawi number</p>
-    <label>Your district</label><select id="district"></select>
-    <button class="btn" onclick="signup()">Continue <span>→</span></button>
-    <p class="terms">Malawi numbers only • +265</p>
-  </div>
-</section>
 
-<section id="chats" class="screen">
-  <div class="topBar"><div><div class="sunSmall"></div><h1 class="logo">MaChe<span>Za</span></h1></div>
-  <div class="topIcons">⌕ &nbsp; ⋮</div></div>
-  <div class="search">⌕ Search chats, people, districts</div>
-  <div class="stories">
-    <div><img src="https://i.pravatar.cc/150?img=12"><small>Your Dzuka</small></div>
-    <div><img class="ring" src="https://i.pravatar.cc/150?img=32"><small>Thandiwe</small></div>
-    <div><img class="ring" src="https://i.pravatar.cc/150?img=45"><small>Mphatso</small></div>
-    <div><img class="ring" src="https://i.pravatar.cc/150?img=22"><small>Chikondi</small></div>
-    <div><img class="ring" src="https://i.pravatar.cc/150?img=56"><small>Peter</small></div>
-  </div>
-  <div class="chat" onclick="openChat('Chisomo','Lilongwe',true)"><img src="https://i.pravatar.cc/150?img=12"><div class="grow"><b>Chisomo 🇲🇼</b><br><small>Lilongwe • Muli bwanji?</small></div><div class="right"><small class="greenText">09:41</small><span class="badge">2</span></div></div>
-  <div class="chat" onclick="openChat('Thandiwe','Blantyre',true)"><img src="https://i.pravatar.cc/150?img=32"><div class="grow"><b>Thandiwe 🇲🇼</b><br><small>Blantyre • Voice note 0:24</small></div><div class="right"><small>09:20</small></div></div>
-  <div class="chat" onclick="openChat('Mphatso','Mzuzu',false)"><img src="https://i.pravatar.cc/150?img=45"><div class="grow"><b>Mphatso</b><br><small>Mzuzu • Zikomo kwambiri</small></div><div class="right"><small>Yesterday</small></div></div>
-  <div class="chat" onclick="openChat('Chikondi','Zomba',true)"><img src="https://i.pravatar.cc/150?img=22"><div class="grow"><b>Chikondi 🇲🇼</b><br><small>Zomba • Tikumane lero?</small></div><div class="right"><small class="greenText">08:15</small><span class="badge">1</span></div></div>
-</section>
-
-<section id="room" class="screen room">
-  <div class="roomHead"><button onclick="show('chats')">‹</button><img src="https://i.pravatar.cc/150?img=12">
-  <div class="grow"><b id="roomName">Chisomo 🇲🇼</b><br><small id="roomStatus" class="greenText">Lilongwe • typing...</small></div><span>▣ &nbsp; ⋮</span></div>
-  <div class="datePill">Lero • Today</div>
-  <div id="messages">
-    <div class="bubble them">Monile, Chisomo! Kodi uli ulite?<span>09:12 <i class="tick black">✓✓</i></span></div>
-    <div class="bubble them">Ndimakukumbira kuti tikhale pansi pa baobab pafupi pa Area 25 lero madzulo?<span>09:13 <i class="tick black">✓✓</i></span></div>
-    <div class="bubble me">Monile! Ndimakhala bwino, zikomo. Inde, ndingathe kubwera.<span>09:15 <i class="tick red">✓✓</i></span></div>
-    <div class="bubble them vn"><button class="play">▶</button><div class="waveform">||||||||||||||||||||</div><span>0:47<br>09:17</span></div>
-    <div class="bubble me">Zikomo! Tamvereni. 👍<span>09:18 <i class="tick black">✓</i></span></div>
-  </div><div class="clear"></div>
-  <div class="composer"><div class="inputPill">☺ <input id="msg" placeholder="Lembani uthenga"> 📎</div>
-  <button class="iconBtn redBg" onclick="sendMsg()"><svg viewBox="0 0 24 24"><path d="M3 20v-6l8-2-8-2V4l19 8z"/></svg></button>
-  <button class="iconBtn greenBg" onclick="recordVN()"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-3.1A7 7 0 0019 11h-2z"/></svg></button></div>
-</section>
-
-<section id="people" class="screen pad">
-  <h2>People</h2>
-  <div class="search">⌕ Search by district</div>
-  <div id="peopleList"><p class="sub">Loading people...</p></div>
-</section>
-
-<section id="dzuka" class="screen pad"><h2>Dzuka</h2><p class="sub">24 hour text and VN status</p>
-<div class="chat"><img class="ring" src="https://i.pravatar.cc/150?img=12"><div><b>My Dzuka</b><br><small>Add text or voice note</small></div></div></section>
-
-<section id="profile" class="screen">
-  <div class="coverWrap"><img id="coverImg" class="cover" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000">
-  <button class="circleBtn left">‹</button><button class="circleBtn right1">↗</button><button class="circleBtn right2">🔔</button></div>
-  <img id="profileImg" class="profilePic" src="https://i.pravatar.cc/300?img=12">
-  <div class="pad">
-    <h2 id="profileName">Chisomo Banda <span class="verified">✓</span></h2>
-    <span class="member">MaCheZa Member ✦</span> 🇲🇼
-    <p>📞 <span id="profileInfo">+265 999 123 456 • Lilongwe, Malawi</span></p>
-    <p id="bioText">Blessed beyond measure 🙏 | Building tech for Malawi 🇲🇼 | Lake vibes, music & football.</p>
-    <div class="stats"><div><b>128</b><small>Friends</small></div><div><b>342</b><small>Posts</small></div><div><b>1.2K</b><small>Likes</small></div></div>
-    <button class="btn">✎ Edit Profile</button>
-    <div class="tabs"><b>About</b><span>Posts</span><span>Media</span></div>
-    <div class="about"><p>📍 From <b>Lilongwe, Malawi</b></p><p>💼 Works at <b>TNM Malawi</b></p><p>🎓 Studied at <b>UNIMA</b></p><p>📅 Joined <b>March 2024</b></p></div>
-    <label>Change cover <input type="file" accept="image/*" onchange="loadImg(event,'coverImg')"></label>
-    <label>Change profile <input type="file" accept="image/*" onchange="loadImg(event,'profileImg')"></label>
-    <textarea id="bio" placeholder="Bio"></textarea><button class="btn" onclick="saveBio()">Save</button>
-  </div>
-</section>
-
-<section id="settings" class="screen pad"><h2>Settings</h2><br>
-<div class="setting"><div class="grow"><b>Dark Mode</b><br><small>Black theme like photo 5</small></div><input id="darkToggle" type="checkbox" onchange="toggleDark(this.checked)"></div>
-<div class="setting"><div class="grow"><b>Navigation Position</b></div><select id="navSelect" onchange="setNav(this.value)"><option value="bottom">Bottom</option><option value="top">Top</option></select></div>
-<div class="setting"><div class="grow"><b>Language</b></div><select><option>English</option><option>Chichewa</option></select></div></section>
-</main>
-
-<nav id="navBar">
-<button onclick="show('chats',this)" class="active"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v9a2 2 0 01-2 2H8l-5 4V6a2 2 0 012-2z"/></svg>Chats</button>
-<button onclick="show('people',this)"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 10-4-4 4 4 0 004 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>People</button>
-<button class="plus" onclick="show('dzuka',this)">+</button>
-<button onclick="show('profile',this)"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 105-5 5 5 0 00-5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>Profile</button>
-<button onclick="show('settings',this)"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 104 4 4 4 0 00-4-4zm9 4l-2 1.6 1 2.4-3.4 2-2.4-1a8 8 0 01-2 .6L11.6 20h-?"/></svg>Settings</button>
-</nav>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="script.js"></script>
-<script src="script.js"></script></body></html>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
