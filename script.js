@@ -826,4 +826,4 @@ function listenMessages(otherPhone) {
         const meta = document.createElement("span");
         meta.className = "message-meta";
 
-        let s
+       
